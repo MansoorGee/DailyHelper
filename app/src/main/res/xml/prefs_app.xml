@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ListPreference app:key="app_language" app:title="@string/pref_language"
+        app:entries="@array/language_entries" app:entryValues="@array/language_values"
+        app:defaultValue="system" app:useSimpleSummaryProvider="true" app:persistent="false"
+        app:icon="@drawable/ic_language" />
+    <SwitchPreferenceCompat app:key="app_lock" app:title="@string/pref_app_lock"
+        app:summary="@string/pref_app_lock_summary" app:defaultValue="false"
+        app:icon="@drawable/ic_lock" />
+</PreferenceScreen>

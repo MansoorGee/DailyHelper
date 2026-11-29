@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto">
+    <SwitchPreferenceCompat app:key="feature_mosque_silent" app:title="@string/pref_mosque_master" app:defaultValue="false" />
+    <Preference app:key="mosque_add_here" app:title="@string/mosque_add_here" app:summary="@string/mosque_add_here_summary"
+        app:icon="@drawable/ic_add" />
+    <PreferenceCategory app:key="mosque_list" app:title="@string/cat_mosques" />
+    <PreferenceCategory app:title="@string/cat_timing">
+        <ListPreference app:key="mosque_radius_m" app:title="@string/pref_radius"
+            app:entries="@array/radius_entries" app:entryValues="@array/radius_values"
+            app:defaultValue="100" app:useSimpleSummaryProvider="true" />
+        <EditTextPreference app:key="mosque_max_minutes" app:title="@string/pref_mosque_max" app:defaultValue="120" />
+    </PreferenceCategory>
+    <Preference app:selectable="false" app:summary="@string/mosque_note" />
+</PreferenceScreen>

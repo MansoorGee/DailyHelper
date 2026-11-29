@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto">
+    <SwitchPreferenceCompat app:key="feature_call_recording" app:title="@string/pref_calls_master" app:defaultValue="false" />
+    <Preference app:key="call_recordings" app:title="@string/recordings" />
+
+    <PreferenceCategory app:title="@string/cat_setup">
+        <Preference app:key="call_accessibility" app:title="@string/pref_helper" />
+        <Preference app:key="call_builtin" />
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="@string/cat_storage">
+        <SwitchPreferenceCompat app:key="call_public_copy" app:title="@string/pref_public_copy"
+            app:summary="@string/pref_public_copy_summary" app:defaultValue="true" />
+        <ListPreference app:key="call_keep_days" app:title="@string/pref_keep_days"
+            app:entries="@array/keep_entries" app:entryValues="@array/keep_values"
+            app:defaultValue="0" app:useSimpleSummaryProvider="true" />
+        <Preference app:selectable="false" app:summary="@string/drive_note" />
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="@string/cat_quality">
+        <ListPreference app:key="call_audio_source" app:title="@string/pref_source"
+            app:entries="@array/source_entries" app:entryValues="@array/source_values"
+            app:defaultValue="auto" app:useSimpleSummaryProvider="true" />
+        <SwitchPreferenceCompat app:key="call_auto_speaker" app:title="@string/pref_speaker"
+            app:summary="@string/pref_speaker_summary" app:defaultValue="false" />
+    </PreferenceCategory>
+
+    <Preference app:selectable="false" app:summary="@string/calls_note" />
+</PreferenceScreen>

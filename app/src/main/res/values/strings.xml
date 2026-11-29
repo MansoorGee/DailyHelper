@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Daily Helper</string>
+    <string name="settings">Settings</string>
+    <string name="open">Open</string>
+    <string name="app_settings">App settings</string>
+    <string name="finish_setup">Finish setup</string>
+    <string name="later">Later</string>
+    <string name="off">off</string>
+    <string name="save">Save</string>
+    <string name="more">More options</string>
+    <string name="permission_needed">This feature cannot work without the requested permissions.</string>
+    <string name="access_title">Allow these in Settings</string>
+    <string name="access_battery">Battery: allow unrestricted use (so the phone does not put the app to sleep)</string>
+    <string name="feature_prayer_title">Silent at prayer times</string>
+    <string name="feature_prayer_desc">Puts the phone on silent at each prayer (Umm Al-Qura times) and turns the sound back on afterwards.</string>
+    <string name="prayer_fajr">Fajr</string>
+    <string name="prayer_dhuhr">Dhuhr</string>
+    <string name="prayer_asr">Asr</string>
+    <string name="prayer_maghrib">Maghrib</string>
+    <string name="prayer_isha">Isha</string>
+    <string name="jumuah">Jumu\'ah</string>
+    <string name="status_next_prayer">Next: %1$s at %2$s (%3$s)</string>
+    <string name="status_silent_now">Silent now for %1$s until %2$s</string>
+    <string name="channel_prayer">Prayer silent mode</string>
+    <string name="notif_silent_title">Silent for %1$s</string>
+    <string name="notif_silent_text">Sound comes back at %1$s</string>
+    <string name="notif_sound_on">Sound on now</string>
+    <string name="notif_mosque_title">Silent at the mosque</string>
+    <string name="notif_mosque_text">Sound comes back when you leave</string>
+    <string name="access_dnd">Do Not Disturb access (needed to switch to silent)</string>
+    <string name="access_exact_alarm">Alarms and reminders (so silent starts on time)</string>
+    <string name="pref_master">Enable silent at prayer times</string>
+    <string name="cat_location">Location</string>
+    <string name="pref_location">City</string>
+    <string name="location_auto">Automatic (phone location)</string>
+    <string name="location_near">near %1$s</string>
+    <string name="location_waiting">%1$s (waiting for location)</string>
+    <string name="today_times_for">Today\'s times, %1$s</string>
+    <string name="cat_prayers">Prayers</string>
+    <string name="cat_timing">Timing</string>
+    <string name="cat_more">More</string>
+    <string name="pref_duration">Default silent time (minutes)</string>
+    <string name="pref_prayer_minutes">%1$s minutes</string>
+    <string name="uses_default">Default (%1$d minutes)</string>
+    <string name="minutes_summary">%1$d minutes</string>
+    <string name="pref_delay">Start after adhan (minutes)</string>
+    <string name="delay_zero">At the adhan time</string>
+    <string name="delay_summary">%1$d minutes after the adhan</string>
+    <string name="pref_ringer_mode">Mode during prayer</string>
+    <string name="mode_silent">Silent</string>
+    <string name="mode_vibrate">Vibrate</string>
+    <string name="cat_jumuah">Friday (Jumu\'ah)</string>
+    <string name="pref_jumuah">Jumu\'ah mode</string>
+    <string name="pref_jumuah_summary">On Fridays, Dhuhr uses the Jumu\'ah time below instead.</string>
+    <string name="pref_jumuah_minutes">Silent for (minutes)</string>
+    <string name="pref_jumuah_early">Start before Dhuhr adhan (minutes)</string>
+    <string name="cat_ramadan">Ramadan</string>
+    <string name="ramadan_now">It is Ramadan now. These options are active.</string>
+    <string name="ramadan_not_now">These options switch on by themselves when Ramadan starts.</string>
+    <string name="pref_taraweeh">Taraweeh silence</string>
+    <string name="pref_taraweeh_summary">Keeps the phone silent longer after Isha.</string>
+    <string name="pref_taraweeh_minutes">Extra minutes after Isha</string>
+    <string name="taraweeh_summary">%1$d extra minutes</string>
+    <string name="pref_suhoor">Suhoor reminder</string>
+    <string name="pref_suhoor_minutes">Remind before Fajr (minutes)</string>
+    <string name="before_fajr_summary">%1$d minutes before Fajr</string>
+    <string name="pref_iftar">Iftar reminder</string>
+    <string name="pref_iftar_minutes">Remind before Maghrib (minutes)</string>
+    <string name="before_maghrib_summary">%1$d minutes before Maghrib</string>
+    <string name="channel_ramadan">Ramadan reminders</string>
+    <string name="suhoor_title">Suhoor time</string>
+    <string name="suhoor_text">Fajr is at %1$s</string>
+    <string name="iftar_title">Iftar is coming</string>
+    <string name="iftar_text">Maghrib is at %1$s</string>
+    <string name="mode_sound">Sound</string>
+    <string name="pref_last_result">Last time it went silent</string>
+    <string name="last_result">%1$s: phone was on %2$s, app asked for %3$s, phone ended on %4$s</string>
+    <string name="pref_last_restore">Last time the sound came back</string>
+    <string name="last_restore">%1$s: phone was on %2$s, app asked for %3$s, phone ended on %4$s</string>
+    <string name="restore_planned">Sound will come back at %1$s</string>
+    <string name="channel_ringer_work">Switching sound</string>
+    <string name="ringer_work_title">Updating sound mode…</string>
+    <string name="pref_after">When silence ends</string>
+    <string name="after_sound">Turn sound on</string>
+    <string name="after_previous">Go back to how the phone was before</string>
+    <string name="pref_dnd">Allow Do Not Disturb access</string>
+    <string name="pref_dnd_summary">Without it, some phones can only switch to vibrate.</string>
+    <string name="pref_test">Test: go silent now</string>
+    <string name="pref_test_summary">Silences the phone for the default minutes, then restores it.</string>
+    <string name="method_note">Times use the official Umm Al-Qura University method (Fajr 18.5°, Isha 90 min after Maghrib, 120 in Ramadan), calculated on the phone, so no internet is needed.</string>
+    <string name="feature_mosque_title">Silent at the mosque</string>
+    <string name="feature_mosque_desc">Goes silent whenever you arrive at a mosque you saved, at any time.</string>
+    <string name="pref_mosque_master">Enable silent at saved mosques</string>
+    <string name="status_in_mosque">Silent now: you are at a mosque</string>
+    <string name="status_no_mosques">No mosques saved yet</string>
+    <string name="status_mosques">Mosques saved: %1$d</string>
+    <string name="access_background_location">Location: choose \"Allow all the time\" (Permissions › Location)</string>
+    <string name="mosque_add_here">Add the mosque I am in now</string>
+    <string name="mosque_add_here_summary">Stand inside the mosque and tap here.</string>
+    <string name="mosque_add_title">Save this mosque</string>
+    <string name="mosque_name_hint">Mosque name</string>
+    <string name="mosque_default_name">My mosque</string>
+    <string name="mosque_delete_confirm">Remove this mosque?</string>
+    <string name="cat_mosques">Saved mosques</string>
+    <string name="pref_radius">Mosque area size</string>
+    <string name="pref_mosque_max">Restore sound after at most (minutes)</string>
+    <string name="mosque_max_summary">%1$d minutes, in case leaving is not detected</string>
+    <string name="mosque_note">Uses Google location services. Arriving is usually noticed within one or two minutes. Needs location set to \"Allow all the time\".</string>
+    <string name="getting_location">Finding your location…</string>
+    <string name="no_location">Could not get your location. Turn on location and try again.</string>
+    <string name="feature_qibla_title">Qibla direction</string>
+    <string name="feature_qibla_desc">Compass that points to the Kaaba from where you are.</string>
+    <string name="qibla_info">Qibla %1$d° from north · %2$d km to Makkah · %3$s</string>
+    <string name="qibla_turn">Turn until the arrow points up</string>
+    <string name="qibla_facing">You are facing the Qibla</string>
+    <string name="qibla_calibrate">Move the phone in a figure 8 to calibrate the compass</string>
+    <string name="qibla_no_compass">This phone has no compass sensor.</string>
+    <string name="widget_description">Today\'s prayer times and a countdown to the next prayer</string>
+    <string name="widget_next">Next: %1$s in</string>
+    <string name="feature_calls_title">Call recording</string>
+    <string name="feature_calls_desc">Records incoming and outgoing calls automatically.</string>
+    <string name="status_recordings">Recordings: %1$d</string>
+    <string name="status_helper_off">Turn on the recording helper in Accessibility, or calls will not be recorded.</string>
+    <string name="access_accessibility">Accessibility: turn on \"Daily Helper call recording\"</string>
+    <string name="channel_calls">Call recording</string>
+    <string name="notif_recording">Recording call</string>
+    <string name="pref_calls_master">Record calls automatically</string>
+    <string name="recordings">Recordings</string>
+    <string name="cat_setup">Setup</string>
+    <string name="pref_helper">Recording helper (Accessibility)</string>
+    <string name="helper_on">On. Calls will be recorded.</string>
+    <string name="helper_off_summary">Off. Needed on Android 10 and newer. Tap, then Installed apps, Daily Helper call recording.</string>
+    <string name="builtin_samsung_title">Samsung\'s built-in call recorder (recommended)</string>
+    <string name="builtin_samsung_summary">Records both voices clearly. Opens Phone settings: Record calls, then Auto record calls.</string>
+    <string name="builtin_title">Phone app call settings</string>
+    <string name="builtin_summary">If your phone\'s own dialer offers call recording, it records both voices better than any app.</string>
+    <string name="cat_storage">Storage</string>
+    <string name="pref_public_copy">Keep a copy in the Music folder</string>
+    <string name="pref_public_copy_summary">Music/Daily Helper Calls. These copies stay even if the app is uninstalled.</string>
+    <string name="pref_keep_days">Delete recordings older than</string>
+    <string name="drive_note">To back up to Google Drive, open Recordings and use ⋮ › Send all to Google Drive.</string>
+    <string name="drive_send">Send to Google Drive</string>
+    <string name="drive_send_all">Send all to Google Drive</string>
+    <string name="cat_quality">Audio</string>
+    <string name="pref_source">Audio source</string>
+    <string name="pref_speaker">Turn on speaker during calls</string>
+    <string name="pref_speaker_summary">Helps capture the other person\'s voice. May not work on every phone.</string>
+    <string name="calls_note">Android 10 and newer block normal apps from recording the call line itself. This app records through the microphone: your voice is clear, the other person is quieter unless the speaker is on. Check that call recording is legal where you use it and tell the other person.</string>
+    <string name="accessibility_description">Lets Daily Helper keep recording calls in the background. It does not read your screen or what you type.</string>
+    <string name="incoming">Incoming</string>
+    <string name="outgoing">Outgoing</string>
+    <string name="unknown_number">Unknown number</string>
+    <string name="no_recordings">No recordings yet. They appear here after a call.</string>
+    <string name="play">Play</string>
+    <string name="share">Share</string>
+    <string name="delete">Delete</string>
+    <string name="delete_confirm">Delete this recording?</string>
+    <string name="pref_language">Language</string>
+    <string name="lang_system">Phone\'s language</string>
+    <string name="pref_app_lock">App lock</string>
+    <string name="pref_app_lock_summary">Ask for fingerprint, face or PIN when opening the app.</string>
+    <string name="lock_needs_screen_lock">Set up a screen lock on your phone first.</string>
+    <string name="lock_title">Daily Helper is locked</string>
+    <string name="lock_subtitle">Unlock to continue</string>
+    <string name="unlock">Unlock</string>
+    <string name="src_auto">Automatic (best available)</string>
+    <string name="src_voice_call">Voice call line (only some phones)</string>
+    <string name="src_comm">Voice communication</string>
+    <string name="src_recog">Voice recognition</string>
+    <string name="src_mic">Microphone</string>
+    <string name="keep_forever">Never (keep all)</string>
+    <string name="keep_7">7 days</string>
+    <string name="keep_30">30 days</string>
+    <string name="keep_90">90 days</string>
+    <string name="keep_180">6 months</string>
+    <string name="keep_365">1 year</string>
+    <string name="radius_small">Small (70 m)</string>
+    <string name="radius_medium">Medium (100 m)</string>
+    <string name="radius_large">Large (200 m)</string>
+    <string-array name="ringer_mode_entries">
+        <item>@string/mode_silent</item>
+        <item>@string/mode_vibrate</item>
+    </string-array>
+    <string-array name="ringer_mode_values" translatable="false">
+        <item>silent</item>
+        <item>vibrate</item>
+    </string-array>
+    <string-array name="source_entries">
+        <item>@string/src_auto</item>
+        <item>@string/src_voice_call</item>
+        <item>@string/src_comm</item>
+        <item>@string/src_recog</item>
+        <item>@string/src_mic</item>
+    </string-array>
+    <string-array name="source_values" translatable="false">
+        <item>auto</item>
+        <item>voice_call</item>
+        <item>communication</item>
+        <item>recognition</item>
+        <item>mic</item>
+    </string-array>
+    <string-array name="keep_entries">
+        <item>@string/keep_forever</item>
+        <item>@string/keep_7</item>
+        <item>@string/keep_30</item>
+        <item>@string/keep_90</item>
+        <item>@string/keep_180</item>
+        <item>@string/keep_365</item>
+    </string-array>
+    <string-array name="keep_values" translatable="false">
+        <item>0</item>
+        <item>7</item>
+        <item>30</item>
+        <item>90</item>
+        <item>180</item>
+        <item>365</item>
+    </string-array>
+    <string-array name="after_entries">
+        <item>@string/after_sound</item>
+        <item>@string/after_previous</item>
+    </string-array>
+    <string-array name="after_values" translatable="false">
+        <item>sound</item>
+        <item>previous</item>
+    </string-array>
+    <string-array name="radius_entries">
+        <item>@string/radius_small</item>
+        <item>@string/radius_medium</item>
+        <item>@string/radius_large</item>
+    </string-array>
+    <string-array name="radius_values" translatable="false">
+        <item>70</item>
+        <item>100</item>
+        <item>200</item>
+    </string-array>
+    <string-array name="language_values" translatable="false">
+        <item>system</item>
+        <item>en</item>
+        <item>ar</item>
+        <item>ur</item>
+    </string-array>
+    <string-array name="language_entries" translatable="false">
+        <item>@string/lang_system</item>
+        <item>English</item>
+        <item>العربية</item>
+        <item>اردو</item>
+    </string-array>
+</resources>

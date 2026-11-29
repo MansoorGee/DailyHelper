@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto">
+    <SwitchPreferenceCompat app:key="feature_prayer_silent" app:title="@string/pref_master" app:defaultValue="false" />
+
+    <PreferenceCategory app:title="@string/cat_location">
+        <ListPreference app:key="prayer_location" app:title="@string/pref_location"
+            app:defaultValue="jeddah" app:useSimpleSummaryProvider="true" />
+        <Preference app:key="prayer_today" app:selectable="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="@string/cat_prayers">
+        <SwitchPreferenceCompat app:key="prayer_fajr" app:defaultValue="true" />
+        <SwitchPreferenceCompat app:key="prayer_dhuhr" app:defaultValue="true" />
+        <SwitchPreferenceCompat app:key="prayer_asr" app:defaultValue="true" />
+        <SwitchPreferenceCompat app:key="prayer_maghrib" app:defaultValue="true" />
+        <SwitchPreferenceCompat app:key="prayer_isha" app:defaultValue="true" />
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="@string/cat_timing">
+        <EditTextPreference app:key="prayer_silent_minutes" app:title="@string/pref_duration" app:defaultValue="20" />
+        <EditTextPreference app:key="prayer_fajr_minutes" />
+        <EditTextPreference app:key="prayer_dhuhr_minutes" />
+        <EditTextPreference app:key="prayer_asr_minutes" />
+        <EditTextPreference app:key="prayer_maghrib_minutes" />
+        <EditTextPreference app:key="prayer_isha_minutes" />
+        <EditTextPreference app:key="prayer_start_delay_minutes" app:title="@string/pref_delay" app:defaultValue="0" />
+        <ListPreference app:key="prayer_ringer_mode" app:title="@string/pref_ringer_mode"
+            app:entries="@array/ringer_mode_entries" app:entryValues="@array/ringer_mode_values"
+            app:defaultValue="silent" app:useSimpleSummaryProvider="true" />
+        <ListPreference app:key="prayer_after_mode" app:title="@string/pref_after"
+            app:entries="@array/after_entries" app:entryValues="@array/after_values"
+            app:defaultValue="sound" app:useSimpleSummaryProvider="true" />
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="@string/cat_jumuah">
+        <SwitchPreferenceCompat app:key="prayer_jumuah" app:title="@string/pref_jumuah"
+            app:summary="@string/pref_jumuah_summary" app:defaultValue="true" />
+        <EditTextPreference app:key="prayer_jumuah_minutes" app:title="@string/pref_jumuah_minutes"
+            app:defaultValue="60" app:dependency="prayer_jumuah" />
+        <EditTextPreference app:key="prayer_jumuah_early_minutes" app:title="@string/pref_jumuah_early"
+            app:defaultValue="0" app:dependency="prayer_jumuah" />
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="@string/cat_ramadan">
+        <Preference app:key="ramadan_status" app:selectable="false" />
+        <SwitchPreferenceCompat app:key="ramadan_taraweeh" app:title="@string/pref_taraweeh"
+            app:summary="@string/pref_taraweeh_summary" app:defaultValue="true" />
+        <EditTextPreference app:key="ramadan_taraweeh_minutes" app:title="@string/pref_taraweeh_minutes"
+            app:defaultValue="60" app:dependency="ramadan_taraweeh" />
+        <SwitchPreferenceCompat app:key="ramadan_suhoor" app:title="@string/pref_suhoor" app:defaultValue="true" />
+        <EditTextPreference app:key="ramadan_suhoor_minutes" app:title="@string/pref_suhoor_minutes"
+            app:defaultValue="45" app:dependency="ramadan_suhoor" />
+        <SwitchPreferenceCompat app:key="ramadan_iftar" app:title="@string/pref_iftar" app:defaultValue="true" />
+        <EditTextPreference app:key="ramadan_iftar_minutes" app:title="@string/pref_iftar_minutes"
+            app:defaultValue="10" app:dependency="ramadan_iftar" />
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="@string/cat_more">
+        <Preference app:key="prayer_dnd_access" app:title="@string/pref_dnd" app:summary="@string/pref_dnd_summary" />
+        <Preference app:key="prayer_last_result" app:title="@string/pref_last_result" app:selectable="false" />
+        <Preference app:key="prayer_last_restore" app:title="@string/pref_last_restore" app:selectable="false" />
+        <Preference app:key="prayer_test_now" app:title="@string/pref_test" app:summary="@string/pref_test_summary" />
+        <Preference app:selectable="false" app:summary="@string/method_note" />
+    </PreferenceCategory>
+</PreferenceScreen>
