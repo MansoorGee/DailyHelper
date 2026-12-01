@@ -2,13 +2,22 @@
 <PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto">
     <SwitchPreferenceCompat app:key="feature_prayer_silent" app:title="@string/pref_master" app:defaultValue="false" />
 
-    <PreferenceCategory app:title="@string/cat_location">
+    <PreferenceCategory app:title="@string/cat_location" app:icon="@drawable/ic_place">
         <ListPreference app:key="prayer_location" app:title="@string/pref_location"
             app:defaultValue="jeddah" app:useSimpleSummaryProvider="true" />
+        <Preference app:key="prayer_add_city" app:title="@string/add_city" app:summary="@string/add_city_summary"
+            app:icon="@drawable/ic_add" />
+        <Preference app:key="prayer_manage_cities" app:title="@string/remove_city" />
+        <ListPreference app:key="prayer_method" app:title="@string/pref_method"
+            app:entries="@array/method_entries" app:entryValues="@array/method_values"
+            app:defaultValue="UMM_AL_QURA" app:useSimpleSummaryProvider="true" />
+        <ListPreference app:key="prayer_asr_method" app:title="@string/pref_asr"
+            app:entries="@array/asr_entries" app:entryValues="@array/asr_values"
+            app:defaultValue="standard" app:useSimpleSummaryProvider="true" />
         <Preference app:key="prayer_today" app:selectable="false" />
     </PreferenceCategory>
 
-    <PreferenceCategory app:title="@string/cat_prayers">
+    <PreferenceCategory app:title="@string/cat_prayers" app:icon="@drawable/ic_mosque">
         <SwitchPreferenceCompat app:key="prayer_fajr" app:defaultValue="true" />
         <SwitchPreferenceCompat app:key="prayer_dhuhr" app:defaultValue="true" />
         <SwitchPreferenceCompat app:key="prayer_asr" app:defaultValue="true" />
@@ -16,7 +25,7 @@
         <SwitchPreferenceCompat app:key="prayer_isha" app:defaultValue="true" />
     </PreferenceCategory>
 
-    <PreferenceCategory app:title="@string/cat_timing">
+    <PreferenceCategory app:title="@string/cat_timing" app:icon="@drawable/ic_timer">
         <EditTextPreference app:key="prayer_silent_minutes" app:title="@string/pref_duration" app:defaultValue="20" />
         <EditTextPreference app:key="prayer_fajr_minutes" />
         <EditTextPreference app:key="prayer_dhuhr_minutes" />
@@ -32,13 +41,16 @@
             app:defaultValue="sound" app:useSimpleSummaryProvider="true" />
     </PreferenceCategory>
 
-    <PreferenceCategory app:title="@string/cat_adhan">
+    <PreferenceCategory app:title="@string/cat_adhan" app:icon="@drawable/ic_volume">
         <SwitchPreferenceCompat app:key="adhan_enabled" app:title="@string/pref_adhan"
             app:summary="@string/pref_adhan_summary" app:defaultValue="false" />
         <MultiSelectListPreference app:key="adhan_prayers" app:title="@string/pref_adhan_prayers"
             app:dependency="adhan_enabled" />
         <Preference app:key="adhan_sound_uri" app:title="@string/pref_adhan_sound" app:dependency="adhan_enabled" />
         <Preference app:key="adhan_fajr_sound_uri" app:title="@string/pref_fajr_sound" app:dependency="adhan_enabled" />
+        <ListPreference app:key="adhan_length" app:title="@string/pref_adhan_length"
+            app:entries="@array/length_entries" app:entryValues="@array/length_values"
+            app:defaultValue="0" app:useSimpleSummaryProvider="true" app:dependency="adhan_enabled" />
         <SeekBarPreference app:key="adhan_volume" app:title="@string/pref_adhan_volume"
             app:min="10" android:max="100" app:defaultValue="80" app:showSeekBarValue="true"
             app:dependency="adhan_enabled" xmlns:android="http://schemas.android.com/apk/res/android" />
@@ -52,7 +64,7 @@
             app:dependency="prayer_reminder_enabled" />
     </PreferenceCategory>
 
-    <PreferenceCategory app:title="@string/cat_jumuah">
+    <PreferenceCategory app:title="@string/cat_jumuah" app:icon="@drawable/ic_calendar">
         <SwitchPreferenceCompat app:key="prayer_jumuah" app:title="@string/pref_jumuah"
             app:summary="@string/pref_jumuah_summary" app:defaultValue="true" />
         <EditTextPreference app:key="prayer_jumuah_minutes" app:title="@string/pref_jumuah_minutes"
@@ -61,7 +73,7 @@
             app:defaultValue="0" app:dependency="prayer_jumuah" />
     </PreferenceCategory>
 
-    <PreferenceCategory app:title="@string/cat_ramadan">
+    <PreferenceCategory app:title="@string/cat_ramadan" app:icon="@drawable/ic_moon">
         <Preference app:key="ramadan_status" app:selectable="false" />
         <SwitchPreferenceCompat app:key="ramadan_taraweeh" app:title="@string/pref_taraweeh"
             app:summary="@string/pref_taraweeh_summary" app:defaultValue="true" />
@@ -75,7 +87,7 @@
             app:defaultValue="10" app:dependency="ramadan_iftar" />
     </PreferenceCategory>
 
-    <PreferenceCategory app:title="@string/cat_more">
+    <PreferenceCategory app:title="@string/cat_more" app:icon="@drawable/ic_settings">
         <Preference app:key="prayer_dnd_access" app:title="@string/pref_dnd" app:summary="@string/pref_dnd_summary" />
         <Preference app:key="prayer_last_result" app:title="@string/pref_last_result" app:selectable="false" />
         <Preference app:key="prayer_last_restore" app:title="@string/pref_last_restore" app:selectable="false" />

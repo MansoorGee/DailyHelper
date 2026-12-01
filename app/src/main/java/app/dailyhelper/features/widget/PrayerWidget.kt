@@ -54,10 +54,10 @@ class PrayerWidget : AppWidgetProvider() {
 
             val loc = PrayerLocation.resolve(context)
             val today = LocalDate.now()
-            val times = PrayerTimesCalculator.timesFor(today, loc.lat, loc.lng)
+            val times = PrayerTimesCalculator.timesFor(context, today, loc.lat, loc.lng)
             val now = System.currentTimeMillis()
             val next = times.entries.firstOrNull { it.value.time > now }
-                ?: PrayerTimesCalculator.timesFor(today.plusDays(1), loc.lat, loc.lng).entries.first()
+                ?: PrayerTimesCalculator.timesFor(context, today.plusDays(1), loc.lat, loc.lng).entries.first()
             val fmt = DateFormat.getTimeInstance(DateFormat.SHORT)
 
             val v = RemoteViews(context.packageName, R.layout.widget_prayer)

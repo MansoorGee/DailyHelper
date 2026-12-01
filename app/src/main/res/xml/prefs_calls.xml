@@ -3,12 +3,12 @@
     <SwitchPreferenceCompat app:key="feature_call_recording" app:title="@string/pref_calls_master" app:defaultValue="false" />
     <Preference app:key="call_recordings" app:title="@string/recordings" />
 
-    <PreferenceCategory app:title="@string/cat_setup">
+    <PreferenceCategory app:title="@string/cat_setup" app:icon="@drawable/ic_settings">
         <Preference app:key="call_accessibility" app:title="@string/pref_helper" />
         <Preference app:key="call_builtin" />
     </PreferenceCategory>
 
-    <PreferenceCategory app:title="@string/cat_storage">
+    <PreferenceCategory app:title="@string/cat_storage" app:icon="@drawable/ic_folder">
         <SwitchPreferenceCompat app:key="call_public_copy" app:title="@string/pref_public_copy"
             app:summary="@string/pref_public_copy_summary" app:defaultValue="true" />
         <ListPreference app:key="call_keep_days" app:title="@string/pref_keep_days"
@@ -17,7 +17,7 @@
         <Preference app:selectable="false" app:summary="@string/drive_note" />
     </PreferenceCategory>
 
-    <PreferenceCategory app:title="@string/cat_quality">
+    <PreferenceCategory app:title="@string/cat_quality" app:icon="@drawable/ic_volume">
         <ListPreference app:key="call_audio_source" app:title="@string/pref_source"
             app:entries="@array/source_entries" app:entryValues="@array/source_values"
             app:defaultValue="auto" app:useSimpleSummaryProvider="true" />

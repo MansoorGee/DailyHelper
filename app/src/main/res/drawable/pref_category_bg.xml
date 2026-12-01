@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item><shape><solid android:color="?attr/colorPrimaryContainer" /><corners android:radius="12dp" /></shape></item>
+    <item android:width="5dp" android:gravity="start|fill_vertical">
+        <shape><solid android:color="?attr/colorPrimary" /><corners android:topLeftRadius="12dp" android:bottomLeftRadius="12dp" /></shape>
+    </item>
+</layer-list>

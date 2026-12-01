@@ -33,6 +33,7 @@ object Adhan {
     const val PREF_ADHAN_SOUND = "adhan_sound_uri"
     const val PREF_FAJR_SOUND = "adhan_fajr_sound_uri"
     const val PREF_ADHAN_VOLUME = "adhan_volume"
+    const val PREF_ADHAN_LENGTH = "adhan_length"   // "0" = full, otherwise seconds
     const val PREF_REMINDER = "prayer_reminder_enabled"
     const val PREF_REMINDER_MINUTES = "prayer_reminder_minutes"
     const val PREF_REMINDER_PRAYERS = "prayer_reminder_prayers"
@@ -48,6 +49,7 @@ object Adhan {
     fun adhanOn(c: Context) = Prefs.get(c).getBoolean(PREF_ADHAN, false)
     fun reminderOn(c: Context) = Prefs.get(c).getBoolean(PREF_REMINDER, false)
     fun reminderMinutes(c: Context) = Prefs.intFromString(c, PREF_REMINDER_MINUTES, 10, 1..120)
+    fun lengthSeconds(c: Context) = Prefs.get(c).getString(PREF_ADHAN_LENGTH, "0")?.toIntOrNull() ?: 0
     fun volume(c: Context) = Prefs.get(c).getInt(PREF_ADHAN_VOLUME, 80).coerceIn(0, 100)
     private fun adhanPrayers(c: Context) = Prefs.get(c).getStringSet(PREF_ADHAN_PRAYERS, allKeys) ?: allKeys
     private fun reminderPrayers(c: Context) = Prefs.get(c).getStringSet(PREF_REMINDER_PRAYERS, allKeys) ?: allKeys
@@ -72,7 +74,7 @@ object Adhan {
         val loc = PrayerLocation.resolve(c)
         val today = LocalDate.now()
         for (d in 0L..2L) {
-            val times = PrayerTimesCalculator.timesFor(today.plusDays(d), loc.lat, loc.lng)
+            val times = PrayerTimesCalculator.timesFor(c, today.plusDays(d), loc.lat, loc.lng)
             times.entries.filter { it.key.name in filter }
                 .map { Event(it.key, it.value.time - offsetMs, it.value.time) }
                 .firstOrNull { it.at > now }?.let { return it }

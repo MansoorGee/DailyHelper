@@ -26,6 +26,7 @@ class AdhanService : Service() {
     }
 
     private var player: MediaPlayer? = null
+    private val handler by lazy { android.os.Handler(mainLooper) }
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -56,6 +57,7 @@ class AdhanService : Service() {
             Log.w("Adhan", "startForeground failed", e)
         }
 
+        handler.removeCallbacksAndMessages(null)
         player?.release()
         val uri = Adhan.soundFor(this, prayer) ?: RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM)
         val vol = Adhan.volume(this) / 100f
@@ -80,12 +82,26 @@ class AdhanService : Service() {
             stopAll()
             null
         }
+        // Play only the chosen number of seconds, fading out over the last 3 seconds.
         // Safety: never play longer than 6 minutes (e.g. a looping default alarm sound).
-        android.os.Handler(mainLooper).postDelayed({ stopAll() }, 6 * 60_000L)
+        val limit = Adhan.lengthSeconds(this)
+        if (limit > 0) {
+            val fadeStart = ((limit - 3).coerceAtLeast(0)) * 1000L
+            val steps = 15
+            for (i in 1..steps) {
+                handler.postDelayed({
+                    val v = vol * (1f - i / steps.toFloat())
+                    runCatching { player?.setVolume(v, v) }
+                }, fadeStart + i * (3000L / steps))
+            }
+            handler.postDelayed({ stopAll() }, limit * 1000L + 200)
+        }
+        handler.postDelayed({ stopAll() }, 6 * 60_000L)
         return START_NOT_STICKY
     }
 
     private fun stopAll() {
+        handler.removeCallbacksAndMessages(null)
         runCatching { player?.stop() }
         player?.release()
         player = null

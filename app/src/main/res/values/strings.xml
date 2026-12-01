@@ -110,11 +110,45 @@
     <string name="reminder_title">%1$s in %2$d minutes</string>
     <string name="reminder_text">Adhan at %1$s</string>
     <string name="none_selected">None selected</string>
+    <string name="pref_adhan_length">Adhan length</string>
+    <string name="len_full">Full adhan</string>
+    <string name="len_10">10 seconds</string>
+    <string name="len_15">15 seconds</string>
+    <string name="len_20">20 seconds</string>
+    <string name="len_30">30 seconds</string>
+    <string name="len_45">45 seconds</string>
+    <string name="len_60">1 minute</string>
+    <string name="len_90">1.5 minutes</string>
+    <string name="len_120">2 minutes</string>
+    <string name="add_city">Add a city</string>
+    <string name="add_city_summary">Any city in the world, by name</string>
+    <string name="remove_city">Remove a city I added</string>
+    <string name="city_name_hint">City name, e.g. Karachi</string>
+    <string name="search">Search</string>
+    <string name="searching">Searching…</string>
+    <string name="choose_city">Choose the city</string>
+    <string name="city_not_found">No place found for \"%1$s\". Check the spelling and your internet connection.</string>
+    <string name="city_search_unavailable">City search is not available on this phone.</string>
+    <string name="no_custom_cities">You have not added any cities yet.</string>
+    <string name="pref_method">Calculation method</string>
+    <string name="m_uaq">Umm Al-Qura (Saudi Arabia)</string>
+    <string name="m_mwl">Muslim World League</string>
+    <string name="m_egypt">Egyptian General Authority</string>
+    <string name="m_karachi">University of Islamic Sciences, Karachi</string>
+    <string name="m_isna">ISNA (North America)</string>
+    <string name="m_dubai">Dubai</string>
+    <string name="m_kuwait">Kuwait</string>
+    <string name="m_qatar">Qatar</string>
+    <string name="m_singapore">Singapore</string>
+    <string name="m_moon">Moonsighting Committee</string>
+    <string name="pref_asr">Asr time</string>
+    <string name="asr_standard">Standard (Shafi\'i, Maliki, Hanbali)</string>
+    <string name="asr_hanafi">Hanafi (later Asr)</string>
     <string name="pref_dnd">Allow Do Not Disturb access</string>
     <string name="pref_dnd_summary">Without it, some phones can only switch to vibrate.</string>
     <string name="pref_test">Test: go silent now</string>
     <string name="pref_test_summary">Silences the phone for the default minutes, then restores it.</string>
-    <string name="method_note">Times use the official Umm Al-Qura University method (Fajr 18.5°, Isha 90 min after Maghrib, 120 in Ramadan), calculated on the phone, so no internet is needed.</string>
+    <string name="method_note">By default, times use the official Umm Al-Qura University method (Fajr 18.5°, Isha 90 min after Maghrib, 120 in Ramadan), calculated on the phone, so no internet is needed.</string>
     <string name="feature_mosque_title">Silent at the mosque</string>
     <string name="feature_mosque_desc">Goes silent whenever you arrive at a mosque you saved, at any time.</string>
     <string name="pref_mosque_master">Enable silent at saved mosques</string>
@@ -249,6 +283,60 @@
     <string-array name="after_values" translatable="false">
         <item>sound</item>
         <item>previous</item>
+    </string-array>
+    <string-array name="length_entries">
+        <item>@string/len_full</item>
+        <item>@string/len_10</item>
+        <item>@string/len_15</item>
+        <item>@string/len_20</item>
+        <item>@string/len_30</item>
+        <item>@string/len_45</item>
+        <item>@string/len_60</item>
+        <item>@string/len_90</item>
+        <item>@string/len_120</item>
+    </string-array>
+    <string-array name="length_values" translatable="false">
+        <item>0</item>
+        <item>10</item>
+        <item>15</item>
+        <item>20</item>
+        <item>30</item>
+        <item>45</item>
+        <item>60</item>
+        <item>90</item>
+        <item>120</item>
+    </string-array>
+    <string-array name="method_entries">
+        <item>@string/m_uaq</item>
+        <item>@string/m_mwl</item>
+        <item>@string/m_egypt</item>
+        <item>@string/m_karachi</item>
+        <item>@string/m_isna</item>
+        <item>@string/m_dubai</item>
+        <item>@string/m_kuwait</item>
+        <item>@string/m_qatar</item>
+        <item>@string/m_singapore</item>
+        <item>@string/m_moon</item>
+    </string-array>
+    <string-array name="method_values" translatable="false">
+        <item>UMM_AL_QURA</item>
+        <item>MUSLIM_WORLD_LEAGUE</item>
+        <item>EGYPTIAN</item>
+        <item>KARACHI</item>
+        <item>NORTH_AMERICA</item>
+        <item>DUBAI</item>
+        <item>KUWAIT</item>
+        <item>QATAR</item>
+        <item>SINGAPORE</item>
+        <item>MOON_SIGHTING_COMMITTEE</item>
+    </string-array>
+    <string-array name="asr_entries">
+        <item>@string/asr_standard</item>
+        <item>@string/asr_hanafi</item>
+    </string-array>
+    <string-array name="asr_values" translatable="false">
+        <item>standard</item>
+        <item>hanafi</item>
     </string-array>
     <string-array name="radius_entries">
         <item>@string/radius_small</item>

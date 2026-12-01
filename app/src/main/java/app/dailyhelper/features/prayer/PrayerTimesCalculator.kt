@@ -19,10 +19,17 @@ import java.util.Date
  */
 object PrayerTimesCalculator {
 
-    fun timesFor(date: LocalDate, lat: Double, lng: Double): Map<Prayer, Date> {
-        val params = CalculationMethod.UMM_AL_QURA.parameters.apply {
-            madhab = Madhab.SHAFI
-            if (isRamadan(date)) ishaInterval = 120
+    const val PREF_METHOD = "prayer_method"
+    const val PREF_ASR = "prayer_asr_method"   // "standard" or "hanafi"
+
+    fun timesFor(context: android.content.Context, date: LocalDate, lat: Double, lng: Double): Map<Prayer, Date> {
+        val prefs = app.dailyhelper.core.Prefs.get(context)
+        val method = runCatching { CalculationMethod.valueOf(prefs.getString(PREF_METHOD, "UMM_AL_QURA")!!) }
+            .getOrDefault(CalculationMethod.UMM_AL_QURA)
+        val params = method.parameters.apply {
+            madhab = if (prefs.getString(PREF_ASR, "standard") == "hanafi") Madhab.HANAFI else Madhab.SHAFI
+            // Umm Al-Qura: Isha is 120 minutes after Maghrib during Ramadan instead of 90.
+            if (method == CalculationMethod.UMM_AL_QURA && isRamadan(date)) ishaInterval = 120
         }
         val pt = PrayerTimes(
             Coordinates(lat, lng),

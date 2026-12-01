@@ -50,7 +50,7 @@ object PrayerScheduler {
 
     fun slotsFor(context: Context, date: LocalDate): List<Slot> {
         val loc = PrayerLocation.resolve(context)
-        val times = PrayerTimesCalculator.timesFor(date, loc.lat, loc.lng)
+        val times = PrayerTimesCalculator.timesFor(context, date, loc.lat, loc.lng)
         val delayMs = delayMinutes(context) * 60_000L
         val friday = date.dayOfWeek == DayOfWeek.FRIDAY && jumuahOn(context)
         val ramadan = PrayerTimesCalculator.isRamadan(date)
@@ -76,7 +76,7 @@ object PrayerScheduler {
 
     fun todayTimes(context: Context): Map<Prayer, Date> {
         val loc = PrayerLocation.resolve(context)
-        return PrayerTimesCalculator.timesFor(LocalDate.now(), loc.lat, loc.lng)
+        return PrayerTimesCalculator.timesFor(context, LocalDate.now(), loc.lat, loc.lng)
     }
 
     fun scheduleNext(context: Context) {

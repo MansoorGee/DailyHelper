@@ -62,9 +62,10 @@ class PrayerSettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnS
             false // the enabler updates the stored value once permissions are sorted out
         }
 
+        findPreference<Preference>("prayer_add_city")!!.setOnPreferenceClickListener { addCity(); true }
+        findPreference<Preference>("prayer_manage_cities")!!.setOnPreferenceClickListener { manageCities(); true }
         findPreference<ListPreference>(PrayerLocation.PREF_MODE)!!.apply {
-            entries = arrayOf(getString(R.string.location_auto)) + Cities.all.map { it.displayName(requireContext()) }
-            entryValues = arrayOf(PrayerLocation.MODE_AUTO) + Cities.all.map { it.key }
+            fillCityList(this)
             setOnPreferenceChangeListener { _, v ->
                 if (v == PrayerLocation.MODE_AUTO) {
                     // Store first so the feature asks for location permission, then fetch a fix.
@@ -121,6 +122,90 @@ class PrayerSettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnS
         }
     }
 
+    private fun fillCityList(lp: ListPreference) {
+        val ctx = requireContext()
+        val custom = CustomCities.all(ctx)
+        lp.entries = (listOf(getString(R.string.location_auto)) + custom.map { "★ " + it.name } +
+            Cities.all.map { it.displayName(ctx) }).toTypedArray()
+        lp.entryValues = (listOf(PrayerLocation.MODE_AUTO) + custom.map { it.key } + Cities.all.map { it.key }).toTypedArray()
+    }
+
+    /** Asks for a city name, looks it up with the phone's geocoder, and saves the chosen match. */
+    private fun addCity() {
+        val ctx = requireContext()
+        val input = android.widget.EditText(ctx).apply {
+            hint = getString(R.string.city_name_hint)
+            inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_WORDS
+        }
+        val box = android.widget.FrameLayout(ctx).apply { setPadding(48, 16, 48, 0); addView(input) }
+        com.google.android.material.dialog.MaterialAlertDialogBuilder(ctx)
+            .setTitle(R.string.add_city)
+            .setView(box)
+            .setPositiveButton(R.string.search) { _, _ -> search(input.text.toString().trim()) }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
+    }
+
+    private fun search(query: String) {
+        val ctx = requireContext().applicationContext
+        if (query.isEmpty()) return
+        if (!android.location.Geocoder.isPresent()) {
+            android.widget.Toast.makeText(ctx, R.string.city_search_unavailable, android.widget.Toast.LENGTH_LONG).show(); return
+        }
+        android.widget.Toast.makeText(ctx, R.string.searching, android.widget.Toast.LENGTH_SHORT).show()
+        Thread {
+            val results = runCatching {
+                @Suppress("DEPRECATION")
+                android.location.Geocoder(ctx, java.util.Locale.getDefault()).getFromLocationName(query, 6)
+            }.getOrNull().orEmpty().filter { it.hasLatitude() && it.hasLongitude() }
+            activity?.runOnUiThread { if (isAdded) showResults(query, results) }
+        }.start()
+    }
+
+    private fun showResults(query: String, results: List<android.location.Address>) {
+        val ctx = requireContext()
+        if (results.isEmpty()) {
+            android.widget.Toast.makeText(ctx, getString(R.string.city_not_found, query), android.widget.Toast.LENGTH_LONG).show(); return
+        }
+        fun label(a: android.location.Address) = listOfNotNull(
+            a.locality ?: a.subAdminArea ?: a.featureName, a.adminArea, a.countryName,
+        ).distinct().joinToString(", ")
+        com.google.android.material.dialog.MaterialAlertDialogBuilder(ctx)
+            .setTitle(R.string.choose_city)
+            .setItems(results.map(::label).toTypedArray()) { _, i ->
+                val a = results[i]
+                val name = listOfNotNull(a.locality ?: a.subAdminArea ?: a.featureName ?: query, a.countryName).distinct().joinToString(", ")
+                val city = CustomCities.add(ctx, name, a.latitude, a.longitude)
+                findPreference<ListPreference>(PrayerLocation.PREF_MODE)?.let { fillCityList(it); it.value = city.key }
+                PrayerSilentFeature.onSettingsChanged(ctx)
+                refresh()
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
+    }
+
+    private fun manageCities() {
+        val ctx = requireContext()
+        val custom = CustomCities.all(ctx)
+        if (custom.isEmpty()) {
+            android.widget.Toast.makeText(ctx, R.string.no_custom_cities, android.widget.Toast.LENGTH_SHORT).show(); return
+        }
+        com.google.android.material.dialog.MaterialAlertDialogBuilder(ctx)
+            .setTitle(R.string.remove_city)
+            .setItems(custom.map { it.name }.toTypedArray()) { _, i ->
+                val c = custom[i]
+                CustomCities.remove(ctx, c.key)
+                findPreference<ListPreference>(PrayerLocation.PREF_MODE)?.let {
+                    fillCityList(it)
+                    if (it.value == c.key) it.value = Cities.default.key
+                }
+                PrayerSilentFeature.onSettingsChanged(ctx)
+                refresh()
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
+    }
+
     override fun onResume() {
         super.onResume()
         Prefs.get(requireContext()).registerOnSharedPreferenceChangeListener(this)
@@ -166,6 +251,7 @@ class PrayerSettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnS
             getString(R.string.minutes_summary, minutes)
         findPreference<EditTextPreference>(PrayerScheduler.PREF_DELAY)?.summary =
             if (delay == 0) getString(R.string.delay_zero) else getString(R.string.delay_summary, delay)
+        findPreference<Preference>("prayer_manage_cities")?.isVisible = CustomCities.all(ctx).isNotEmpty()
         findPreference<Preference>("prayer_dnd_access")?.isVisible = !RingerController.hasDndAccess(ctx)
         fun name(m: Long) = getString(when (m.toInt()) {
             android.media.AudioManager.RINGER_MODE_SILENT -> R.string.mode_silent

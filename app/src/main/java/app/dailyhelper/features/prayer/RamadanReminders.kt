@@ -39,7 +39,7 @@ object RamadanReminders {
         for (offset in 0L..40L) {   // look ahead so the first reminder of Ramadan is found
             val d = today.plusDays(offset)
             if (!PrayerTimesCalculator.isRamadan(d)) continue
-            val t = PrayerTimesCalculator.timesFor(d, loc.lat, loc.lng)
+            val t = PrayerTimesCalculator.timesFor(context, d, loc.lat, loc.lng)
             val list = buildList {
                 if (suhoorOn(context)) t[Prayer.FAJR]?.let { add(Reminder("suhoor", it.time - suhoorMin(context) * 60_000L, it.time)) }
                 if (iftarOn(context)) t[Prayer.MAGHRIB]?.let { add(Reminder("iftar", it.time - iftarMin(context) * 60_000L, it.time)) }

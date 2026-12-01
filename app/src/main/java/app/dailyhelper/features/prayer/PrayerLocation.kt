@@ -36,7 +36,7 @@ object PrayerLocation {
             val c = Cities.default
             return Resolved(c.lat, c.lng, context.getString(R.string.location_waiting, c.displayName(context)), true)
         }
-        val city = Cities.byKey(mode) ?: Cities.default
+        val city = Cities.byKey(mode) ?: CustomCities.all(context).firstOrNull { it.key == mode } ?: Cities.default
         return Resolved(city.lat, city.lng, city.displayName(context), false)
     }
 

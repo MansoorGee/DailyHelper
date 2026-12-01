@@ -64,3 +64,33 @@ object Cities {
         return 2 * r * asin(sqrt(a))
     }
 }
+
+/** Cities the user added by name from anywhere in the world (stored on the phone). */
+object CustomCities {
+    private const val KEY = "custom_cities"
+    const val PREFIX = "custom:"
+
+    fun all(context: android.content.Context): List<City> {
+        val arr = runCatching { org.json.JSONArray(app.dailyhelper.core.Prefs.get(context).getString(KEY, "[]")) }
+            .getOrDefault(org.json.JSONArray())
+        return (0 until arr.length()).map {
+            val o = arr.getJSONObject(it)
+            val name = o.getString("name")
+            City(o.getString("key"), name, o.getDouble("lat"), o.getDouble("lng"), name, name)
+        }
+    }
+
+    fun add(context: android.content.Context, name: String, lat: Double, lng: Double): City {
+        val c = City(PREFIX + java.util.UUID.randomUUID().toString().take(8), name, lat, lng, name, name)
+        save(context, all(context) + c)
+        return c
+    }
+
+    fun remove(context: android.content.Context, key: String) = save(context, all(context).filterNot { it.key == key })
+
+    private fun save(context: android.content.Context, list: List<City>) {
+        val arr = org.json.JSONArray()
+        list.forEach { arr.put(org.json.JSONObject().put("key", it.key).put("name", it.name).put("lat", it.lat).put("lng", it.lng)) }
+        app.dailyhelper.core.Prefs.get(context).edit().putString(KEY, arr.toString()).apply()
+    }
+}
