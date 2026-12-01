@@ -59,11 +59,13 @@ object PrayerSilentFeature : Feature {
     override fun onEnabled(context: Context) {
         PrayerScheduler.scheduleNext(context)
         RamadanReminders.scheduleNext(context)
+        app.dailyhelper.features.adhan.Adhan.scheduleNext(context)
     }
 
     override fun onDisabled(context: Context) {
         PrayerScheduler.cancelAll(context)
         RamadanReminders.cancel(context)
+        app.dailyhelper.features.adhan.Adhan.cancel(context)
         endSilence(context)
     }
 
@@ -74,6 +76,7 @@ object PrayerSilentFeature : Feature {
         }
         PrayerScheduler.scheduleNext(context)
         RamadanReminders.scheduleNext(context)
+        app.dailyhelper.features.adhan.Adhan.scheduleNext(context)
     }
 
     /** Settings changed (city, minutes, per-prayer switches...): recompute the next alarms. */
@@ -81,6 +84,7 @@ object PrayerSilentFeature : Feature {
         if (isEnabled(context)) {
             PrayerScheduler.scheduleNext(context)
             RamadanReminders.scheduleNext(context)
+        app.dailyhelper.features.adhan.Adhan.scheduleNext(context)
         }
         PrayerWidget.updateAll(context)
     }

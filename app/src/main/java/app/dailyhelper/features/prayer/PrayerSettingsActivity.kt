@@ -25,6 +25,33 @@ class PrayerSettingsActivity : SettingsHostActivity() {
 
 class PrayerSettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedPreferenceChangeListener {
 
+    /** Which sound preference the file picker is choosing for. */
+    private var pickingFor: String? = null
+    private val pickAudio = registerForActivityResult(androidx.activity.result.contract.ActivityResultContracts.OpenDocument()) { uri ->
+        val key = pickingFor ?: return@registerForActivityResult
+        if (uri != null) {
+            runCatching {
+                requireContext().contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            }
+            Prefs.get(requireContext()).edit().putString(key, uri.toString()).apply()
+            refresh()
+        }
+    }
+
+    private fun chooseSound(key: String) {
+        val ctx = requireContext()
+        val hasOwn = Prefs.get(ctx).getString(key, null) != null
+        val options = mutableListOf(getString(R.string.adhan_pick_file))
+        if (hasOwn) options += getString(if (key == app.dailyhelper.features.adhan.Adhan.PREF_FAJR_SOUND) R.string.adhan_same_as_others else R.string.adhan_use_alarm)
+        com.google.android.material.dialog.MaterialAlertDialogBuilder(ctx)
+            .setTitle(R.string.pref_adhan_sound)
+            .setItems(options.toTypedArray()) { _, w ->
+                if (w == 0) { pickingFor = key; pickAudio.launch(arrayOf("audio/*")) }
+                else { Prefs.get(ctx).edit().remove(key).apply(); refresh() }
+            }
+            .show()
+    }
+
     private val host get() = requireActivity() as PrayerSettingsActivity
 
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
@@ -54,6 +81,7 @@ class PrayerSettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnS
             PrayerScheduler.PREF_JUMUAH_MINUTES, PrayerScheduler.PREF_JUMUAH_EARLY,
             PrayerScheduler.PREF_TARAWEEH_MINUTES,
             RamadanReminders.PREF_SUHOOR_MINUTES, RamadanReminders.PREF_IFTAR_MINUTES,
+            app.dailyhelper.features.adhan.Adhan.PREF_REMINDER_MINUTES,
         ) + Prayer.entries.map { PrayerScheduler.perPrayerKey(it) }).forEach { key ->
             findPreference<EditTextPreference>(key)!!.setOnBindEditTextListener {
                 it.inputType = InputType.TYPE_CLASS_NUMBER
@@ -64,6 +92,24 @@ class PrayerSettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnS
         findPreference<Preference>("prayer_dnd_access")!!.setOnPreferenceClickListener {
             runCatching { startActivity(Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS)) }
             true
+        }
+        val prayerNames = Prayer.entries.map { getString(it.labelRes) }.toTypedArray<CharSequence>()
+        val prayerValues = Prayer.entries.map { it.name }.toTypedArray<CharSequence>()
+        listOf(app.dailyhelper.features.adhan.Adhan.PREF_ADHAN_PRAYERS, app.dailyhelper.features.adhan.Adhan.PREF_REMINDER_PRAYERS).forEach { k ->
+            findPreference<androidx.preference.MultiSelectListPreference>(k)!!.apply {
+                entries = prayerNames
+                entryValues = prayerValues
+                if (!Prefs.get(requireContext()).contains(k)) values = prayerValues.map { it.toString() }.toSet()
+            }
+        }
+        findPreference<Preference>(app.dailyhelper.features.adhan.Adhan.PREF_ADHAN_SOUND)!!.setOnPreferenceClickListener {
+            chooseSound(app.dailyhelper.features.adhan.Adhan.PREF_ADHAN_SOUND); true
+        }
+        findPreference<Preference>(app.dailyhelper.features.adhan.Adhan.PREF_FAJR_SOUND)!!.setOnPreferenceClickListener {
+            chooseSound(app.dailyhelper.features.adhan.Adhan.PREF_FAJR_SOUND); true
+        }
+        findPreference<Preference>("adhan_test")!!.setOnPreferenceClickListener {
+            runCatching { app.dailyhelper.features.adhan.Adhan.play(requireContext(), null) }; true
         }
         findPreference<Preference>("prayer_test_now")!!.setOnPreferenceClickListener {
             val ctx = requireContext().applicationContext
@@ -165,6 +211,21 @@ class PrayerSettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnS
             getString(R.string.before_fajr_summary, Prefs.intFromString(ctx, RamadanReminders.PREF_SUHOOR_MINUTES, 45, 0..180))
         findPreference<EditTextPreference>(RamadanReminders.PREF_IFTAR_MINUTES)?.summary =
             getString(R.string.before_maghrib_summary, Prefs.intFromString(ctx, RamadanReminders.PREF_IFTAR_MINUTES, 10, 0..120))
+        run {
+            val A = app.dailyhelper.features.adhan.Adhan
+            val main = A.displayName(ctx, Prefs.get(ctx).getString(A.PREF_ADHAN_SOUND, null)?.let(android.net.Uri::parse))
+            findPreference<Preference>(A.PREF_ADHAN_SOUND)?.summary = main ?: getString(R.string.adhan_alarm_sound)
+            val fajr = A.displayName(ctx, Prefs.get(ctx).getString(A.PREF_FAJR_SOUND, null)?.let(android.net.Uri::parse))
+            findPreference<Preference>(A.PREF_FAJR_SOUND)?.summary = fajr ?: getString(R.string.adhan_same_as_others)
+            findPreference<EditTextPreference>(A.PREF_REMINDER_MINUTES)?.summary =
+                getString(R.string.reminder_minutes_summary, A.reminderMinutes(ctx))
+            listOf(A.PREF_ADHAN_PRAYERS, A.PREF_REMINDER_PRAYERS).forEach { k ->
+                findPreference<androidx.preference.MultiSelectListPreference>(k)?.let { mp ->
+                    val chosen = Prayer.entries.filter { it.name in mp.values }.map { getString(it.labelRes) }
+                    mp.summary = if (chosen.isEmpty()) getString(R.string.none_selected) else chosen.joinToString(", ")
+                }
+            }
+        }
         findPreference<Preference>("ramadan_status")?.summary = getString(
             if (PrayerTimesCalculator.isRamadan(java.time.LocalDate.now())) R.string.ramadan_now else R.string.ramadan_not_now,
         )

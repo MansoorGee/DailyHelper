@@ -32,6 +32,26 @@
             app:defaultValue="sound" app:useSimpleSummaryProvider="true" />
     </PreferenceCategory>
 
+    <PreferenceCategory app:title="@string/cat_adhan">
+        <SwitchPreferenceCompat app:key="adhan_enabled" app:title="@string/pref_adhan"
+            app:summary="@string/pref_adhan_summary" app:defaultValue="false" />
+        <MultiSelectListPreference app:key="adhan_prayers" app:title="@string/pref_adhan_prayers"
+            app:dependency="adhan_enabled" />
+        <Preference app:key="adhan_sound_uri" app:title="@string/pref_adhan_sound" app:dependency="adhan_enabled" />
+        <Preference app:key="adhan_fajr_sound_uri" app:title="@string/pref_fajr_sound" app:dependency="adhan_enabled" />
+        <SeekBarPreference app:key="adhan_volume" app:title="@string/pref_adhan_volume"
+            app:min="10" android:max="100" app:defaultValue="80" app:showSeekBarValue="true"
+            app:dependency="adhan_enabled" xmlns:android="http://schemas.android.com/apk/res/android" />
+        <Preference app:key="adhan_test" app:title="@string/pref_adhan_test" app:summary="@string/pref_adhan_test_summary"
+            app:dependency="adhan_enabled" />
+        <SwitchPreferenceCompat app:key="prayer_reminder_enabled" app:title="@string/pref_reminder"
+            app:summary="@string/pref_reminder_summary" app:defaultValue="false" />
+        <EditTextPreference app:key="prayer_reminder_minutes" app:title="@string/pref_reminder_minutes"
+            app:defaultValue="10" app:dependency="prayer_reminder_enabled" />
+        <MultiSelectListPreference app:key="prayer_reminder_prayers" app:title="@string/pref_reminder_prayers"
+            app:dependency="prayer_reminder_enabled" />
+    </PreferenceCategory>
+
     <PreferenceCategory app:title="@string/cat_jumuah">
         <SwitchPreferenceCompat app:key="prayer_jumuah" app:title="@string/pref_jumuah"
             app:summary="@string/pref_jumuah_summary" app:defaultValue="true" />
