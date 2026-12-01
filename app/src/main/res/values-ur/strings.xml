@@ -76,6 +76,8 @@
     <string name="mode_sound">آواز</string>
     <string name="pref_last_result">آخری بار سائلنٹ</string>
     <string name="last_result">%1$s: فون %2$s پر تھا، ایپ نے %3$s مانگا، فون %4$s پر گیا</string>
+    <string name="about_app">اُمّ القریٰ کے اوقات کے مطابق ہر نماز پر فون خاموش کرتی ہے، اذان چلاتی ہے اور آپ کی کالز خود بخود ریکارڈ کرتی ہے۔ مزید روزمرہ کاموں کے لیے تیار کی گئی ہے۔</string>
+    <string name="about_version">ورژن %1$s</string>
     <string name="pref_last_adhan">آخری اذان</string>
     <string name="last_adhan">%1$s کی اذان %2$s پر شروع ہوئی</string>
     <string name="last_adhan_blocked">دوسری بار چلنے کو %1$d بار روکا گیا، اس لیے یہ صرف ایک بار چلی</string>

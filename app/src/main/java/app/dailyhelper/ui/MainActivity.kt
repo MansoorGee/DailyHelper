@@ -23,6 +23,7 @@ class MainActivity : BaseActivity() {
         b = ActivityMainBinding.inflate(layoutInflater)
         setContentView(b.root)
         setSupportActionBar(b.toolbar)
+        b.aboutVersion.text = getString(R.string.about_version, packageManager.getPackageInfo(packageName, 0).versionName ?: "")
         FeatureRegistry.all.forEach { addCard(it) }
     }
 
