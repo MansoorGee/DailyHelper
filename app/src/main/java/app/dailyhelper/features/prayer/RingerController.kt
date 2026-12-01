@@ -67,7 +67,18 @@ object RingerController {
             (current == AudioManager.RINGER_MODE_VIBRATE && desired == AudioManager.RINGER_MODE_VIBRATE)
 
         var applied = if (wasActive) prefs.getInt(KEY_APPLIED_MODE, current) else current
-        if (!alreadyQuiet) applied = applyAndVerify(am, desired)
+        val nm = context.getSystemService(NotificationManager::class.java)
+        val dndWasOn = filterBefore != NotificationManager.INTERRUPTION_FILTER_ALL &&
+            filterBefore != NotificationManager.INTERRUPTION_FILTER_UNKNOWN
+        if (!wasActive && dndWasOn && hasDndAccess(context)) {
+            // The user's own Do Not Disturb is on. It still lets some calls ring and stops the phone
+            // from switching to silent, so switch it off for the prayer and put it back afterwards.
+            runCatching { nm.setInterruptionFilter(NotificationManager.INTERRUPTION_FILTER_ALL) }
+            Thread.sleep(700)
+            applied = applyAndVerify(am, desired)
+        } else if (!alreadyQuiet) {
+            applied = applyAndVerify(am, desired)
+        }
 
         r[reason] = maxOf(endAt, r[reason] ?: 0L)
         saveReasons(context, r)
@@ -151,9 +162,9 @@ object RingerController {
                         }
                     }
                     // On many phones "silent" is really Do Not Disturb underneath, and stays on
-                    // until the interruption filter is put back as well.
-                    if (hasDndAccess(context) && nm.currentInterruptionFilter != savedFilter) {
-                        runCatching { nm.setInterruptionFilter(savedFilter) }
+                    // until Do Not Disturb is switched off as well.
+                    if (hasDndAccess(context) && nm.currentInterruptionFilter != NotificationManager.INTERRUPTION_FILTER_ALL) {
+                        runCatching { nm.setInterruptionFilter(NotificationManager.INTERRUPTION_FILTER_ALL) }
                     }
                     trySet(am, saved)
                 }
@@ -161,6 +172,13 @@ object RingerController {
             val vol = prefs.getInt(KEY_SAVED_RING_VOLUME, -1)
             if (saved == AudioManager.RINGER_MODE_NORMAL && vol > 0 && am.getStreamVolume(AudioManager.STREAM_RING) == 0) {
                 runCatching { am.setStreamVolume(AudioManager.STREAM_RING, vol, 0) }
+            }
+            // If the user had their own Do Not Disturb on before the prayer, turn it back on.
+            if (savedFilter != NotificationManager.INTERRUPTION_FILTER_ALL &&
+                savedFilter != NotificationManager.INTERRUPTION_FILTER_UNKNOWN && hasDndAccess(context)
+            ) {
+                Thread.sleep(500)
+                runCatching { nm.setInterruptionFilter(savedFilter) }
             }
             Thread.sleep(300)
             prefs.edit().putString(KEY_LAST_RESTORE, "${System.currentTimeMillis()}|$before|$saved|${am.ringerMode}").apply()
