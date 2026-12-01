@@ -11,6 +11,11 @@ import android.widget.TextView
 import android.view.Menu
 import android.view.MenuItem
 import android.net.Uri
+import android.Manifest
+import android.content.pm.PackageManager
+import android.provider.Settings
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -25,6 +30,21 @@ class RecordingsActivity : BaseActivity() {
 
     private lateinit var b: ActivityRecordingsBinding
     private var files: List<File> = emptyList()
+    private var rows: List<Row> = emptyList()
+    private var onlyUnknown = false
+    private var askedPermissions = false
+
+    /** One recording as shown: who it was with, and whether that number is not in Contacts. */
+    private data class Row(val file: File, val who: String, val unknown: Boolean)
+
+    private val namePermissions = arrayOf(Manifest.permission.READ_CONTACTS, Manifest.permission.READ_CALL_LOG)
+    private val askPermissions = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
+        ContactNames.clearCache(); CallLogLookup.clearCache(); reload()
+    }
+
+    private fun missingNamePermissions() = namePermissions.filter {
+        ContextCompat.checkSelfPermission(this, it) != PackageManager.PERMISSION_GRANTED
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -34,25 +54,78 @@ class RecordingsActivity : BaseActivity() {
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         b.list.layoutManager = LinearLayoutManager(this)
         b.list.adapter = adapter
+        b.permissionBanner.setOnClickListener {
+            val missing = missingNamePermissions()
+            if (missing.any { !shouldShowRequestPermissionRationale(it) } && askedPermissions) {
+                // Android stops showing the prompt after it was refused; open the app's settings instead.
+                startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")))
+            } else {
+                askedPermissions = true
+                askPermissions.launch(missing.toTypedArray())
+            }
+        }
     }
 
-    override fun onResume() { super.onResume(); reload() }
+    override fun onResume() {
+        super.onResume()
+        ContactNames.clearCache()
+        reload()
+        if (!askedPermissions && missingNamePermissions().isNotEmpty()) {
+            askedPermissions = true
+            askPermissions.launch(missingNamePermissions().toTypedArray())
+        }
+    }
     override fun onSupportNavigateUp(): Boolean { finish(); return true }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menu.add(0, 1, 0, R.string.drive_send_all).setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER)
+        menu.add(0, 2, 1, R.string.only_unknown).setCheckable(true).setChecked(onlyUnknown)
+            .setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER)
+        menu.add(0, 3, 2, R.string.delete_unknown).setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER)
         return true
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        if (item.itemId == 1) { sendToDrive(files); return true }
+        when (item.itemId) {
+            1 -> { sendToDrive(rows.map { it.file }); return true }
+            2 -> { onlyUnknown = !onlyUnknown; item.isChecked = onlyUnknown; reload(); return true }
+            3 -> { deleteUnknown(); return true }
+        }
         return super.onOptionsItemSelected(item)
+    }
+
+    private fun deleteUnknown() {
+        val targets = buildRows(RecordingStore.list(this)).filter { it.unknown }.map { it.file }
+        if (targets.isEmpty()) {
+            MaterialAlertDialogBuilder(this).setMessage(R.string.no_unknown).setPositiveButton(android.R.string.ok, null).show()
+            return
+        }
+        MaterialAlertDialogBuilder(this)
+            .setMessage(getString(R.string.delete_unknown_confirm, targets.size))
+            .setPositiveButton(R.string.delete) { _, _ -> targets.forEach { it.delete() }; reload() }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
+    }
+
+    private fun buildRows(list: List<File>): List<Row> {
+        val contactsOk = ContactNames.hasPermission(this)
+        return list.map { f ->
+            var number = f.nameWithoutExtension.split("_").getOrNull(3)?.takeIf { it != "unknown" }
+            var viaApp: String? = null
+            if (number == null) CallLogLookup.find(this, f)?.let { number = it.number; viaApp = it.viaApp }
+            val name = ContactNames.lookup(this, number)
+            val base = name ?: number ?: viaApp?.let { getString(R.string.app_call, it) } ?: getString(R.string.unknown_number)
+            val who = if (viaApp != null && (name != null || number != null)) "$base ($viaApp)" else base
+            Row(f, who, unknown = contactsOk && name == null)
+        }
     }
 
     private fun reload() {
         RecordingStore.cleanup(this)
         files = RecordingStore.list(this)
-        b.empty.visibility = if (files.isEmpty()) View.VISIBLE else View.GONE
+        rows = buildRows(files).let { all -> if (onlyUnknown) all.filter { it.unknown } else all }
+        b.empty.visibility = if (rows.isEmpty()) View.VISIBLE else View.GONE
+        b.permissionBanner.visibility = if (missingNamePermissions().isEmpty()) View.GONE else View.VISIBLE
         @Suppress("NotifyDataSetChanged") adapter.notifyDataSetChanged()
     }
 
@@ -101,18 +174,18 @@ class RecordingsActivity : BaseActivity() {
     }
 
     private val adapter = object : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
-        override fun getItemCount() = files.size
+        override fun getItemCount() = rows.size
         override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) = object : RecyclerView.ViewHolder(
             LayoutInflater.from(parent.context).inflate(R.layout.item_recording, parent, false),
         ) {}
 
         override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
-            val f = files[position]
+            val row = rows[position]
+            val f = row.file
             val parts = f.nameWithoutExtension.split("_")
             val direction = if (parts.getOrNull(2) == "IN") getString(R.string.incoming) else getString(R.string.outgoing)
-            val number = parts.getOrNull(3)?.takeIf { it != "unknown" }
-            val who = ContactNames.lookup(this@RecordingsActivity, number) ?: number ?: getString(R.string.unknown_number)
-            holder.itemView.findViewById<TextView>(R.id.title).text = "$direction · $who"
+            holder.itemView.findViewById<TextView>(R.id.title).text = "$direction · ${row.who}"
+            holder.itemView.findViewById<TextView>(R.id.tag).visibility = if (row.unknown) View.VISIBLE else View.GONE
             holder.itemView.findViewById<TextView>(R.id.subtitle).text =
                 DateUtils.formatDateTime(
                     this@RecordingsActivity, f.lastModified(),

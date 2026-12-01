@@ -12,8 +12,8 @@ android {
         minSdk = 26          // Android 8.0+, so it installs on most phones
         targetSdk = 35
         resourceConfigurations += listOf("en", "ar", "ur")
-        versionCode = 12
-        versionName = "2.3"
+        versionCode = 13
+        versionName = "2.4"
     }
 
     buildTypes {

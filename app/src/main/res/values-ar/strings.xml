@@ -78,6 +78,13 @@
     <string name="last_result">%1$s: كان الهاتف على %2$s، وطلب التطبيق %3$s، وأصبح الهاتف على %4$s</string>
     <string name="about_app">يجعل هاتفك صامتًا في كل صلاة حسب تقويم أم القرى، ويشغّل الأذان، ويسجّل مكالماتك تلقائيًا. مصمَّم ليكبر مع مزيد من المهام اليومية.</string>
     <string name="about_version">الإصدار %1$s</string>
+    <string name="not_in_contacts">ليس في جهات الاتصال</string>
+    <string name="only_unknown">عرض المتصلين غير المحفوظين فقط</string>
+    <string name="delete_unknown">حذف تسجيلات المتصلين غير المحفوظين</string>
+    <string name="delete_unknown_confirm">حذف %1$d من تسجيلات المتصلين غير الموجودين في جهات الاتصال؟</string>
+    <string name="no_unknown">كل التسجيلات من جهات اتصالك.</string>
+    <string name="app_call">مكالمة %1$s</string>
+    <string name="names_permission_banner">اضغط للسماح بجهات الاتصال وسجل المكالمات لعرض اسم المتصل ورقمه في التسجيلات.</string>
     <string name="pref_last_adhan">آخر أذان</string>
     <string name="last_adhan">بدأ أذان %1$s الساعة %2$s</string>
     <string name="last_adhan_blocked">تم منع تشغيله مرة ثانية %1$d مرة، فتم تشغيله مرة واحدة فقط</string>
