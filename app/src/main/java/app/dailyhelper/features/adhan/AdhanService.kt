@@ -23,6 +23,17 @@ class AdhanService : Service() {
         private const val CHANNEL = "adhan_playing"
         private const val ID = 4200
         private const val ACTION_STOP = "app.dailyhelper.adhan.STOP"
+        const val KEY_LAST = "adhan_last_play"        // "startedAt|prayer|blockedRepeats"
+        private const val REPEAT_WINDOW_MS = 15 * 60_000L
+
+        /** Last real adhan: [startedAt, prayer ordinal, repeat starts that were blocked]. */
+        fun lastPlay(c: android.content.Context): Triple<Long, Prayer, Int>? {
+            val parts = app.dailyhelper.core.Prefs.get(c).getString(KEY_LAST, null)?.split("|") ?: return null
+            if (parts.size != 3) return null
+            val at = parts[0].toLongOrNull() ?: return null
+            val prayer = runCatching { Prayer.valueOf(parts[1]) }.getOrNull() ?: return null
+            return Triple(at, prayer, parts[2].toIntOrNull() ?: 0)
+        }
     }
 
     private var player: MediaPlayer? = null
@@ -55,6 +66,21 @@ class AdhanService : Service() {
             ServiceCompat.startForeground(this, ID, n, type)
         } catch (e: Exception) {
             Log.w("Adhan", "startForeground failed", e)
+        }
+
+        // Never start the same prayer's adhan again while it plays or just after it started.
+        // A second start (e.g. the phone delivering the alarm twice) used to restart it from the beginning.
+        if (prayer != null) {
+            val now = System.currentTimeMillis()
+            val last = lastPlay(this)
+            if (last != null && last.second == prayer && now - last.first in 0 until REPEAT_WINDOW_MS) {
+                Log.i("Adhan", "Ignoring repeat start for $prayer")
+                app.dailyhelper.core.Prefs.get(this).edit()
+                    .putString(KEY_LAST, "${last.first}|${prayer.name}|${last.third + 1}").apply()
+                if (player == null) stopAll()
+                return START_NOT_STICKY
+            }
+            app.dailyhelper.core.Prefs.get(this).edit().putString(KEY_LAST, "$now|${prayer.name}|0").commit()
         }
 
         handler.removeCallbacksAndMessages(null)

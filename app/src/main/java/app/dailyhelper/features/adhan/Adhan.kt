@@ -140,6 +140,7 @@ object Adhan {
                 }
             }
             scheduleNext(context)
+            runCatching { app.dailyhelper.features.widget.PrayerWidget.updateAll(context) }
         }
     }
 }

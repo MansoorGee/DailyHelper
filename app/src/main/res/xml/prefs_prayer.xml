@@ -91,6 +91,7 @@
         <Preference app:key="prayer_dnd_access" app:title="@string/pref_dnd" app:summary="@string/pref_dnd_summary" />
         <Preference app:key="prayer_last_result" app:title="@string/pref_last_result" app:selectable="false" />
         <Preference app:key="prayer_last_restore" app:title="@string/pref_last_restore" app:selectable="false" />
+        <Preference app:key="prayer_last_adhan" app:title="@string/pref_last_adhan" app:selectable="false" />
         <Preference app:key="prayer_test_now" app:title="@string/pref_test" app:summary="@string/pref_test_summary" />
         <Preference app:selectable="false" app:summary="@string/method_note" />
     </PreferenceCategory>

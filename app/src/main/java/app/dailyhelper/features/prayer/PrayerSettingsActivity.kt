@@ -277,6 +277,14 @@ class PrayerSettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnS
                 summary = getString(R.string.last_restore, fmt.format(java.util.Date(r[0])), name(r[1]), name(r[2]), name(r[3]))
             }
         }
+        findPreference<Preference>("prayer_last_adhan")?.apply {
+            val a = app.dailyhelper.features.adhan.AdhanService.lastPlay(ctx)
+            isVisible = a != null
+            if (a != null) {
+                summary = getString(R.string.last_adhan, getString(a.second.labelRes), fmt.format(java.util.Date(a.first))) +
+                    if (a.third > 0) "\n" + getString(R.string.last_adhan_blocked, a.third) else ""
+            }
+        }
         Prayer.entries.forEach { p ->
             findPreference<SwitchPreferenceCompat>(p.prefKey)?.title = getString(p.labelRes)
             findPreference<EditTextPreference>(PrayerScheduler.perPrayerKey(p))?.apply {

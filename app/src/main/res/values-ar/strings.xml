@@ -76,6 +76,9 @@
     <string name="mode_sound">صوت</string>
     <string name="pref_last_result">آخر مرة تحوّل إلى الصامت</string>
     <string name="last_result">%1$s: كان الهاتف على %2$s، وطلب التطبيق %3$s، وأصبح الهاتف على %4$s</string>
+    <string name="pref_last_adhan">آخر أذان</string>
+    <string name="last_adhan">بدأ أذان %1$s الساعة %2$s</string>
+    <string name="last_adhan_blocked">تم منع تشغيله مرة ثانية %1$d مرة، فتم تشغيله مرة واحدة فقط</string>
     <string name="pref_last_restore">آخر مرة عاد فيها الصوت</string>
     <string name="last_restore">%1$s: كان الهاتف على %2$s، وطلب التطبيق %3$s، وأصبح الهاتف على %4$s</string>
     <string name="restore_planned">سيعود الصوت الساعة %1$s</string>
