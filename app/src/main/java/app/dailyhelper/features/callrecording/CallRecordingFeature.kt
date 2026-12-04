@@ -17,12 +17,11 @@ object CallRecordingFeature : Feature {
     override val settingsActivity = CallRecordingSettingsActivity::class.java
 
     override fun requiredPermissions(context: Context): List<String> = buildList {
+        // Only what recording itself needs. Call log and Contacts (numbers and names on recordings)
+        // are asked on the Recordings screen; Notifications once when the app is first opened.
         add(Manifest.permission.RECORD_AUDIO)
         add(Manifest.permission.READ_PHONE_STATE)
-        add(Manifest.permission.READ_CALL_LOG)       // gives us the phone number for the file name
-        add(Manifest.permission.READ_CONTACTS)       // shows contact names on recordings
-        if (Build.VERSION.SDK_INT < 29) add(Manifest.permission.WRITE_EXTERNAL_STORAGE) // copy to Music
-        if (Build.VERSION.SDK_INT >= 33) add(Manifest.permission.POST_NOTIFICATIONS)
+        if (Build.VERSION.SDK_INT < 29) add(Manifest.permission.WRITE_EXTERNAL_STORAGE) // copy to Music on old phones
     }
 
     override fun criticalPermissions(context: Context) =

@@ -25,6 +25,23 @@ class MainActivity : BaseActivity() {
         setSupportActionBar(b.toolbar)
         b.aboutVersion.text = getString(R.string.about_version, packageManager.getPackageInfo(packageName, 0).versionName ?: "")
         FeatureRegistry.all.forEach { addCard(it) }
+        askNotificationsOnce()
+    }
+
+    private val notifLauncher = registerForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.RequestPermission(),
+    ) {}
+
+    /** Asks for Notifications a single time; after that only the features that need it ask. */
+    private fun askNotificationsOnce() {
+        if (android.os.Build.VERSION.SDK_INT < 33) return
+        val prefs = app.dailyhelper.core.Prefs.get(this)
+        if (prefs.getBoolean("asked_notifications", false)) return
+        prefs.edit().putBoolean("asked_notifications", true).apply()
+        val p = android.Manifest.permission.POST_NOTIFICATIONS
+        if (androidx.core.content.ContextCompat.checkSelfPermission(this, p) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            notifLauncher.launch(p)
+        }
     }
 
     override fun onResume() {
