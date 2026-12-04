@@ -1,5 +1,6 @@
 package app.dailyhelper.features.widget
 
+import app.dailyhelper.features.prayer.PrayerScheduler
 import android.app.AlarmManager
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
@@ -56,19 +57,21 @@ class PrayerWidget : AppWidgetProvider() {
             val today = LocalDate.now()
             val times = PrayerTimesCalculator.timesFor(context, today, loc.lat, loc.lng)
             val now = System.currentTimeMillis()
-            val next = times.entries.firstOrNull { it.value.time > now }
+            val todayNext = times.entries.firstOrNull { it.value.time > now }
+            val next = todayNext
                 ?: PrayerTimesCalculator.timesFor(context, today.plusDays(1), loc.lat, loc.lng).entries.first()
+            val nextDate = if (todayNext != null) today else today.plusDays(1)
             val fmt = DateFormat.getTimeInstance(DateFormat.SHORT)
 
             val v = RemoteViews(context.packageName, R.layout.widget_prayer)
             v.setTextViewText(R.id.w_city, loc.label)
-            v.setTextViewText(R.id.w_next, context.getString(R.string.widget_next, context.getString(next.key.labelRes)))
+            v.setTextViewText(R.id.w_next, context.getString(R.string.widget_next, PrayerScheduler.labelOf(context, next.key, nextDate)))
             // Chronometer counts down by itself, so the widget needs no update every minute.
             v.setChronometer(R.id.w_countdown, SystemClock.elapsedRealtime() + (next.value.time - now), null, true)
             v.setChronometerCountDown(R.id.w_countdown, true)
             for ((p, t) in times) {
                 val (nameId, timeId) = rowIds.getValue(p)
-                v.setTextViewText(nameId, context.getString(p.labelRes))
+                v.setTextViewText(nameId, PrayerScheduler.labelOf(context, p, today))
                 v.setTextViewText(timeId, fmt.format(t))
                 val bold = p == next.key && times[p] == next.value
                 val color = if (bold) 0xFFFFD54F.toInt() else 0xDDFFFFFF.toInt()

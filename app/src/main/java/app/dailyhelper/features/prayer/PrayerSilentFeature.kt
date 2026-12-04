@@ -31,7 +31,7 @@ object PrayerSilentFeature : Feature {
     override fun statusText(context: Context): String? {
         val fmt = DateFormat.getTimeInstance(DateFormat.SHORT)
         if (RingerController.isActive(context, RingerController.REASON_PRAYER)) {
-            val p = RingerController.activePrayer(context)?.let { context.getString(it.labelRes) } ?: ""
+            val p = RingerController.activePrayer(context)?.let { PrayerScheduler.labelOf(context, it) } ?: ""
             return context.getString(R.string.status_silent_now, p, fmt.format(Date(RingerController.endAt(context))))
         }
         if (!isEnabled(context)) return null
@@ -94,11 +94,14 @@ object PrayerSilentFeature : Feature {
         RingerController.silence(context, RingerController.REASON_PRAYER, endAt, PrayerScheduler.wantVibrate(context), prayer)
         PrayerScheduler.scheduleEnd(context, RingerController.endAt(context))
         PrayerNotifier.refresh(context)
+        app.dailyhelper.core.Buzz.silenceStarted(context)
     }
 
     fun endSilence(context: Context) = app.dailyhelper.core.offMain {
+        val wasOn = RingerController.isActive(context, RingerController.REASON_PRAYER)
         RingerController.release(context, RingerController.REASON_PRAYER)
         PrayerNotifier.refresh(context)
+        if (wasOn) app.dailyhelper.core.Buzz.silenceEnded(context)
     }
 
     /** "Sound on now" from the notification: ends every reason at once. */

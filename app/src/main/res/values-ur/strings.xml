@@ -85,6 +85,8 @@
     <string name="no_unknown">تمام ریکارڈنگز آپ کے رابطوں کی ہیں۔</string>
     <string name="app_call">%1$s کال</string>
     <string name="names_permission_banner">ٹیپ کریں اور رابطوں اور کال لاگ کی اجازت دیں تاکہ ریکارڈنگز میں کالر کا نام اور نمبر دکھے۔</string>
+    <string name="pref_vibrate_cue">خاموشی شروع اور ختم ہونے پر وائبریٹ</string>
+    <string name="pref_vibrate_cue_summary">خاموش ہونے پر ایک لمبی وائبریشن، آواز واپس آنے پر دو چھوٹی</string>
     <string name="pref_last_adhan">آخری اذان</string>
     <string name="last_adhan">%1$s کی اذان %2$s پر شروع ہوئی</string>
     <string name="last_adhan_blocked">دوسری بار چلنے کو %1$d بار روکا گیا، اس لیے یہ صرف ایک بار چلی</string>

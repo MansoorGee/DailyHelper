@@ -85,6 +85,8 @@
     <string name="no_unknown">All recordings are from your contacts.</string>
     <string name="app_call">%1$s call</string>
     <string name="names_permission_banner">Tap to allow Contacts and Call log, so recordings show the caller\'s name and number.</string>
+    <string name="pref_vibrate_cue">Vibrate when silence starts and ends</string>
+    <string name="pref_vibrate_cue_summary">One long buzz when it goes silent, two short buzzes when the sound comes back</string>
     <string name="pref_last_adhan">Last adhan</string>
     <string name="last_adhan">%1$s adhan started at %2$s</string>
     <string name="last_adhan_blocked">A second start was blocked %1$d time(s), so it played only once</string>

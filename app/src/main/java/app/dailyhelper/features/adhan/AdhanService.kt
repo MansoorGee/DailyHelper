@@ -52,7 +52,7 @@ class AdhanService : Service() {
         val stop = PendingIntent.getService(
             this, 4201, Intent(this, AdhanService::class.java).setAction(ACTION_STOP), PendingIntent.FLAG_IMMUTABLE,
         )
-        val title = prayer?.let { getString(R.string.adhan_playing, getString(it.labelRes)) } ?: getString(R.string.adhan_test_playing)
+        val title = prayer?.let { getString(R.string.adhan_playing, app.dailyhelper.features.prayer.PrayerScheduler.labelOf(this, it)) } ?: getString(R.string.adhan_test_playing)
         val n = NotificationCompat.Builder(this, CHANNEL)
             .setSmallIcon(R.drawable.ic_mosque)
             .setContentTitle(title)

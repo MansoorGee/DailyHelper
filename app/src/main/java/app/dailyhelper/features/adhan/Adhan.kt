@@ -118,7 +118,7 @@ object Adhan {
         nm.createNotificationChannel(
             NotificationChannel(CHANNEL_REMIND, c.getString(R.string.channel_reminders), NotificationManager.IMPORTANCE_HIGH),
         )
-        val name = c.getString(prayer.labelRes)
+        val name = PrayerScheduler.labelOf(c, prayer, java.time.Instant.ofEpochMilli(time).atZone(java.time.ZoneId.systemDefault()).toLocalDate())
         val minutes = ((time - System.currentTimeMillis() + 30_000) / 60_000).toInt().coerceAtLeast(1)
         val n = NotificationCompat.Builder(c, CHANNEL_REMIND)
             .setSmallIcon(R.drawable.ic_mosque)

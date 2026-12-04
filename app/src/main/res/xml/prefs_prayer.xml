@@ -39,6 +39,8 @@
         <ListPreference app:key="prayer_after_mode" app:title="@string/pref_after"
             app:entries="@array/after_entries" app:entryValues="@array/after_values"
             app:defaultValue="sound" app:useSimpleSummaryProvider="true" />
+        <SwitchPreferenceCompat app:key="prayer_vibrate_cue" app:title="@string/pref_vibrate_cue"
+            app:summary="@string/pref_vibrate_cue_summary" app:defaultValue="true" />
     </PreferenceCategory>
 
     <PreferenceCategory app:title="@string/cat_adhan" app:icon="@drawable/ic_volume">

@@ -32,6 +32,11 @@ object PrayerScheduler {
 
     fun perPrayerKey(p: Prayer) = p.prefKey + "_minutes"
 
+    /** Name to show for [p] on [date]: "Jumu'ah" for Friday's Dhuhr when Jumu'ah mode is on. */
+    fun labelOf(c: Context, p: Prayer, date: LocalDate = LocalDate.now()): String =
+        if (p == Prayer.DHUHR && date.dayOfWeek == DayOfWeek.FRIDAY && jumuahOn(c)) c.getString(app.dailyhelper.R.string.jumuah)
+        else c.getString(p.labelRes)
+
     fun defaultMinutes(c: Context) = Prefs.intFromString(c, PREF_DURATION, 20, 1..240)
     fun delayMinutes(c: Context) = Prefs.intFromString(c, PREF_DELAY, 0, 0..60)
     fun wantVibrate(c: Context) = Prefs.get(c).getString(PREF_MODE, "silent") == "vibrate"

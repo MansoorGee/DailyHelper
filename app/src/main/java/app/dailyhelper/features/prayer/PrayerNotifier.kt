@@ -37,7 +37,7 @@ object PrayerNotifier {
         val title: String
         val text: String
         if (reasons.containsKey(RingerController.REASON_PRAYER)) {
-            val p = RingerController.activePrayer(context)?.let { context.getString(it.labelRes) } ?: ""
+            val p = RingerController.activePrayer(context)?.let { PrayerScheduler.labelOf(context, it) } ?: ""
             val until = DateFormat.getTimeInstance(DateFormat.SHORT).format(Date(reasons.getValue(RingerController.REASON_PRAYER)))
             title = context.getString(R.string.notif_silent_title, p)
             text = context.getString(R.string.notif_silent_text, until)
