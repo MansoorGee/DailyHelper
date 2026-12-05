@@ -108,8 +108,8 @@
     <string name="pref_adhan_test">Test adhan</string>
     <string name="pref_adhan_test_summary">Plays the adhan now. Stop it from the notification.</string>
     <string name="adhan_pick_file">Choose an audio file on this phone</string>
-    <string name="adhan_use_alarm">Use the phone\'s alarm sound</string>
-    <string name="adhan_alarm_sound">Phone\'s alarm sound. Tap to choose an adhan audio file.</string>
+    <string name="adhan_use_alarm">Use the built-in adhan (Haram Makki)</string>
+    <string name="adhan_alarm_sound">Built-in adhan, Haram Makki (15 seconds). Tap to choose another audio file.</string>
     <string name="adhan_same_as_others">Same as the other prayers</string>
     <string name="channel_adhan">Adhan</string>
     <string name="adhan_playing">Adhan for %1$s</string>

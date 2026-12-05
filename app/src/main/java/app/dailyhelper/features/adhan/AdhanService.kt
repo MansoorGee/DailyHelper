@@ -85,7 +85,7 @@ class AdhanService : Service() {
 
         handler.removeCallbacksAndMessages(null)
         player?.release()
-        val uri = Adhan.soundFor(this, prayer) ?: RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM)
+        val uri = Adhan.soundFor(this, prayer) ?: Adhan.builtInUri(this)
         val vol = Adhan.volume(this) / 100f
         player = try {
             MediaPlayer().apply {

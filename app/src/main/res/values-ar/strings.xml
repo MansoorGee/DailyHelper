@@ -108,8 +108,8 @@
     <string name="pref_adhan_test">تجربة الأذان</string>
     <string name="pref_adhan_test_summary">يشغّل الأذان الآن. أوقفه من الإشعار.</string>
     <string name="adhan_pick_file">اختيار ملف صوتي من الهاتف</string>
-    <string name="adhan_use_alarm">استخدام صوت منبه الهاتف</string>
-    <string name="adhan_alarm_sound">صوت منبه الهاتف. اضغط لاختيار ملف أذان.</string>
+    <string name="adhan_use_alarm">استخدام الأذان المدمج (الحرم المكي)</string>
+    <string name="adhan_alarm_sound">الأذان المدمج، الحرم المكي (15 ثانية). اضغط لاختيار ملف آخر.</string>
     <string name="adhan_same_as_others">نفس صوت الصلوات الأخرى</string>
     <string name="channel_adhan">الأذان</string>
     <string name="adhan_playing">أذان %1$s</string>

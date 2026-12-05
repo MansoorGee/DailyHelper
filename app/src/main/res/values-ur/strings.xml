@@ -108,8 +108,8 @@
     <string name="pref_adhan_test">اذان آزمائیں</string>
     <string name="pref_adhan_test_summary">ابھی اذان چلاتا ہے۔ نوٹیفکیشن سے روکیں۔</string>
     <string name="adhan_pick_file">اس فون سے آڈیو فائل منتخب کریں</string>
-    <string name="adhan_use_alarm">فون کے الارم کی آواز استعمال کریں</string>
-    <string name="adhan_alarm_sound">فون کے الارم کی آواز۔ اذان فائل منتخب کرنے کے لیے دبائیں۔</string>
+    <string name="adhan_use_alarm">بلٹ اِن اذان استعمال کریں (حرم مکی)</string>
+    <string name="adhan_alarm_sound">بلٹ اِن اذان، حرم مکی (15 سیکنڈ)۔ دوسری فائل منتخب کرنے کے لیے دبائیں۔</string>
     <string name="adhan_same_as_others">باقی نمازوں والی آواز</string>
     <string name="channel_adhan">اذان</string>
     <string name="adhan_playing">%1$s کی اذان</string>

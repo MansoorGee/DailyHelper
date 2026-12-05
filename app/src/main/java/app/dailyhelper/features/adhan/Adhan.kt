@@ -61,6 +61,9 @@ object Adhan {
         return (fajr ?: p.getString(PREF_ADHAN_SOUND, null))?.let(Uri::parse)
     }
 
+    /** The adhan that comes with the app (first 15 seconds of the Haram Makki adhan). */
+    fun builtInUri(c: Context): Uri = Uri.parse("android.resource://${c.packageName}/${R.raw.adhan_default}")
+
     fun displayName(c: Context, uri: Uri?): String? = uri?.let {
         runCatching {
             c.contentResolver.query(it, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)
